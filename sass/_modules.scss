@@ -1,0 +1,194 @@
+@use "variables" as *;
+@use "common" as *;
+@use "mixin" as *;
+
+// ナビゲーション
+.nav {
+    &-list {
+        display: flex;
+        column-gap: 24px;
+        font-size: 16px;
+        font-weight: 500;
+
+        @include mq(sp){
+            flex-flow: column;
+            row-gap: 28px;
+            font-size: 14px;
+        }
+    }
+
+    &__item{
+        color: $text-brown;
+        // transition設定は親にかける
+        transition: color 0.3s ease;
+
+    // カーソル合わせたら色をゆっくり目に変えたい
+        &:hover{
+            color: $accent-brown;
+        }
+    }
+
+    &__partition{
+        width: 1px;
+        height: 16px;
+        background-color: $text-brown;
+        
+        @include mq(sp){
+            // スマホの時はパーテーションいらないよ
+            display: none;
+        }
+    }
+
+}
+
+// モバイルナビゲーション
+.mobile-nav{
+    position: fixed;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    padding-top: 128px;
+    padding-bottom: 64px;
+    background-color: $base-white;
+    // ちょっと影つけたい
+    box-shadow: 0px 1pc 3px rgba(0, 0, 0, 0.15);
+    // 非表示にする display: none;でも非表示指定できるが、今回はハンバーガーがバッテンにふわっと変化するアニメーションをきかせたい。
+    // display:noneではアニメーションが無効化されてしまう
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.3s ease;
+
+    &.active{
+        // 表示しないと指定したmobile-navを表示させる
+        // JSで、ハンバーガーメニューをクリックしたらmobile-navにactiveを付与する、というアクションを追加する
+        visibility:  visible;
+        opacity: 1;
+    }
+
+    // navの中身についての指定
+    &-container{
+        // まず横並びに
+        display: flex; 
+        // それから縦に直すことで、中央配置などしやすくなる
+        flex-flow: column;
+        align-items: center;
+        row-gap: 48px;
+        text-align: center;
+    }
+
+    .sns{
+        column-gap:  8px;
+    }
+}
+
+// SNS
+.sns{
+    display: flex;
+
+    &__link{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &--blue{
+            background-color: $accent-blue;
+            color: $text-white;
+            transition: all 0.3s ease;
+            &:hover{
+                opacity: 0.8;
+            }
+        }
+
+        &--brown{
+            background-color: $accent-brown;
+            color: $text-white;
+            transition: all 0.3s ease;
+            &:hover{
+                opacity: 0.8;
+            }
+        }
+
+        &--white{
+            background-color: #ffffff;
+            color: $accent-blue;
+            transition: all 0.3s ease;
+            &:hover{
+                opacity: 0.6;
+            }
+        }
+
+        &--square{
+            width: 64px;
+            height: 64px;
+            font-size: 20px;            
+        }
+
+        &--circle{
+            width: 32px;
+            height: 32px;
+            border-radius: 16px;
+            font-size: 16px;
+        }
+    }
+}
+
+// ボタン
+.btn{
+    display: block;
+    width: fit-content;
+    padding: 1em 1.5em;
+    margin: 0 auto;
+    background-color: $main-brown;
+    color: $text-white;
+    font-family: $sans-jp;
+    font-size: 16px;
+    // ボタンにカーソルを合わせたら色がふわっと変わる
+    transition: all 0.5s ease;
+
+    @include mq(sp){
+        width: 100%;
+        text-align: center;
+    }
+
+    &:hover{
+        background-color: $accent-brown;
+    }
+}
+
+// ハンバーガーメニュー
+.hamburger{
+    // PCでは表示されない
+    display: none;
+
+    // スマホでは表示する　横並びにして、それを縦並びに再度変更して間隔を８にして表示
+    @include mq(sp){
+        display: flex;
+        flex-flow: column;
+        row-gap: 8px;
+    }
+
+    // 普段はこちらが有効になっている　＝の形。
+    &__border{
+        width: 32px;
+        height: 1px;
+        background-color: $accent-brown;
+        // cssアニメーション activeが付与される前の状態のところにつけておく決まり！
+        transition: all 0.3s ease;
+    }
+
+    // ハンバーガーメニューのアニメーションを入れるために、
+    // 擬似クラスを入れる（nth-child(1), (2))
+    // クリックされてactiveが入ったらこちらが作動して×に切り替わる
+    &.active .hamburger__border:nth-child(1){
+        transform: rotate(45deg);
+        // いい感じに中央でクロスするように調整
+        position: relative;
+        top: 4px;
+    }
+
+    &.active .hamburger__border:nth-child(2){
+        transform: rotate(-45deg);
+        position: relative;
+        bottom: 5px;
+    }
+}
